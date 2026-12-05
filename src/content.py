@@ -437,3 +437,23 @@ PRICING_FAQS = [
  ("Is the cheapest quote the best one?", "Not if it leaves out membrane, flashing or decking allowances. Those are where leaks and surprise charges come from."),
  ("Do roofers offer financing?", "Some do. Ask when you get your quote."),
 ]
+
+
+# Flat roofing is the site's main niche (Dec 2026). The flat pages live in flat_roofing.py
+# and go first; the old single flat-roofing entry is replaced by the new hub.
+from flat_roofing import FLAT_SERVICES, FLAT_FAQS  # noqa: E402
+for _s in SERVICES:
+    _s.setdefault("group", "other")
+SERVICES = FLAT_SERVICES + [s for s in SERVICES if s["slug"] != "flat-roofing"]
+
+SITE_FAQS = FLAT_FAQS + SITE_FAQS
+PRICING_SECTIONS.insert(0, ("Flat roof pricing", """<p>Flat roofs are usually priced by the square foot of roof area, and the system changes the number. A common planning range for a new flat roof membrane in Calgary is about <b>$8 to $18 per square foot</b>. That is a rough guide, not a quote.</p>
+<ul>
+<li><b>System.</b> Torch-on, TPO and EPDM price differently. See the <a href="/services/tpo-vs-epdm-vs-torch-on/">comparison</a>.</li>
+<li><b>Tear-off vs overlay.</b> Removing old layers adds labour and disposal.</li>
+<li><b>Insulation.</b> Wet insulation has to be replaced, and tapered insulation to fix drainage costs more than flat board.</li>
+<li><b>Drains, scuppers and flashing.</b> Roofs with many details cost more per square foot than a plain rectangle.</li>
+<li><b>Access.</b> Tight sites, height and tenants affect labour.</li>
+<li><b>Season.</b> Prices and booking times change with demand.</li>
+</ul>
+<p>Small repairs, such as a seam or a flashing detail, are far less than a replacement. See <a href="/services/flat-roof-repair/">flat roof repair</a> and <a href="/services/flat-roof-replacement/">flat roof replacement</a>.</p>"""))
