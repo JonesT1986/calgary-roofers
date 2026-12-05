@@ -6,7 +6,7 @@
 Settings:  src/site.json     (brand, phone, form address)
 Content:   src/content.py    (services, pricing, FAQs, five towns)
            src/towns.json    (researched data for Langdon, High River, Bragg Creek)
-Look:      src/style.css, src/logo.svg, src/logo-white.svg, src/icon.svg
+Look:      src/style.css, src/logo.svg, src/logo-white.svg, src/icon.svg, src/brand/ (favicons, share image). Master logo kit and guide: brand/
 
 Deploy the project folder with the Vercel CLI: `vercel` for a preview,
 `vercel --prod` to go live. Vercel serves ./public as-is; there is no build step.
@@ -121,7 +121,15 @@ def head(title, meta, path):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(meta)}">
 <meta property="og:url" content="{url}">
+<meta property="og:image" content="{BASE}/brand/og-image-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2a43">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/brand/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -323,7 +331,7 @@ def build_home():
 </main>
 """
     org = schema({"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "url": BASE + "/",
-                  "logo": BASE + "/logo.svg",
+                  "logo": BASE + "/brand/icon-512.png",
                   "description": "Referral service connecting Calgary-area owners of flat and low-slope roofs with independent local roofing contractors.",
                   "areaServed": [CITY] + [t["name"] for t in TOWNS.values()]})
     write("/", "Flat Roofing Calgary | Repair, Replacement, TPO, EPDM, Torch-On",
@@ -504,6 +512,13 @@ def main():
     PUB.mkdir(parents=True)
     for f in ("style.css", "logo.svg", "logo-white.svg", "icon.svg"):
         shutil.copy(ROOT / "src" / f, PUB / f)
+    shutil.copytree(ROOT / "src" / "brand", PUB / "brand")
+    shutil.copy(ROOT / "src" / "brand" / "favicon.ico", PUB / "favicon.ico")
+    (PUB / "site.webmanifest").write_text(json.dumps({
+        "name": BRAND, "short_name": BRAND, "start_url": "/", "display": "browser",
+        "background_color": "#ffffff", "theme_color": "#0f2a43",
+        "icons": [{"src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=2) + "\n")
     build_home(); build_services(); build_towns(); build_simple()
     urls = "\n".join(f"  <url><loc>{BASE}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in PAGES)
     (PUB / "sitemap.xml").write_text(
