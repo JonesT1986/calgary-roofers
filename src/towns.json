@@ -1,0 +1,143 @@
+{
+  "_about": "Local data for calgary-roofers.com town pages. Researched 2026-11-12. Each town has sourced facts, ready-to-use copy written in the site's referral voice, and town-specific FAQs. Items under 'verify_before_publishing' need a quick check. Drop each town's blocks into the town page template in place of the generic intro and FAQs.",
+
+  "template_fixes": [
+    "Closing heading says 'Need Roofing in Calgary?' on every town page. Use 'Need roofing in {town}?'.",
+    "Article before town name breaks on vowels: 'on a Airdrie home', 'on a Okotoks home'. Use 'an' before A, E, I, O, U, or reword to 'in {town}'.",
+    "geo.placename meta tag says Calgary on every town page. Set it to the town, or remove the geo tags (Google ignores them).",
+    "Open Graph tags are output as name='og:...'. They should use property='og:...'.",
+    "Homepage services grid renders 'Flat Flat Roofing'.",
+    "Footer area list is missing Langdon and Bragg Creek.",
+    "Same $9,000 to $22,000 cost line on all eight town pages with no basis given. Move it to the pricing page and link to it, or state the assumptions.",
+    "Add FAQPage JSON-LD built from each page's FAQs.",
+    "Replace 'our crews' and unverified 'licensed and insured' wording with referral wording until a roofer is attached.",
+    "Add a phone number once a tracking number exists."
+  ],
+
+  "regional": {
+    "facts": [
+      {"fact": "Hail Alley runs from High River, just south of Calgary, north through central Alberta.", "source": "https://ibc.ca/news-insights/in-focus/alberta-continues-to-see-large-scale-impacts-from-hailstorms"},
+      {"fact": "The August 5, 2024 Calgary hailstorm caused about $3.25 billion in insured losses and more than 130,000 claims. Nearly 60,000 homes in the Calgary area were affected. It mainly hit northern Calgary.", "source": "https://www.insurancejournal.com/news/international/2025/02/12/811728.htm"},
+      {"fact": "The damage swath of the August 5, 2024 storm was more than 120 km long and 12 km wide.", "source": "https://www.theweathernetwork.com/en/news/weather/severe/august-5-2024-calgary-hailstorm-was-one-of-canadas-costliest-disasters"},
+      {"fact": "The June 13, 2020 hailstorm caused almost $1.2 billion in insured damage in southern Alberta.", "source": "https://rdnewsnow.com/2020/07/08/southern-alberta-hailstorm-caused-almost-1-2b-in-damage-insurance-bureau/"},
+      {"fact": "Alberta has had at least one major hailstorm every year for the past two decades, with more than $11 billion in insured damage.", "source": "https://www.ibc.ca/news-insights/news/latest-hailstorm-in-calgary-causes-92-million-in-insured-damage"},
+      {"fact": "Older roofs may be covered only for actual cash value (depreciated value). Hail-resistant materials can bring lower deductibles and wider access to full replacement cost cover.", "source": "https://www.insurancebusinessmag.com/ca/news/property-insurance/hailresistant-upgrades-can-halve-alberta-home-premiums-ibc-study-finds-591525.aspx"}
+    ]
+  },
+
+  "towns": {
+
+    "langdon": {
+      "name": "Langdon",
+      "type": "Hamlet in Rocky View County",
+      "competition_note": "Search results were directories, one metal roofing brand and one local roofer (Langdon Roofing, listed on the chamber site with a Gmail address). Best shot of the eight.",
+      "facts": [
+        {"fact": "2021 census population 5,497, living in 1,759 dwellings.", "source": "https://en.wikipedia.org/wiki/Langdon,_Alberta"},
+        {"fact": "12 km east of Calgary at the intersection of Highway 560 (Glenmore Trail) and Highway 797. About 6 km south of the Trans-Canada.", "source": "https://en.wikipedia.org/wiki/Langdon,_Alberta"},
+        {"fact": "Population was 1,658 in 2000 and 2,617 in 2006, so most of the hamlet's homes were built after 2000.", "source": "https://en.wikipedia.org/wiki/Langdon,_Alberta"},
+        {"fact": "Boulder Creek has been part of Langdon since 2007, with estate-style homes around an 18-hole golf course (now The Track).", "source": "https://www.creb.com/News/CREBNow/2019/July/langdon_beautiful_scenery_and_western_heritage_are_fuelling_growth_in_this_charming_hamlet/"},
+        {"fact": "Painted Sky covers 272 acres on the west side of Langdon, south of Glenmore Trail. Bridges of Langdon sits directly west of Boulder Creek.", "source": "https://www.creb.com/News/CREBNow/2019/July/langdon_beautiful_scenery_and_western_heritage_are_fuelling_growth_in_this_charming_hamlet/"},
+        {"fact": "A severe storm in summer 2022 tracked northeast between Langdon and Chestermere. Residents reported hail the size of large ping-pong balls. It tore the roof off a Quonset, damaged siding and brought down trees. A tornado was suspected but not confirmed.", "source": "https://calgary.ctvnews.ca/absolute-carnage-thunderstorm-damages-buildings-topples-trees-outside-calgary-1.5968459"},
+        {"fact": "Rocky View County lists re-roofing as not needing a building permit, except where structural work is involved.", "source": "https://www.rockyview.ca/get-a-building-permit"}
+      ],
+      "neighbourhoods": ["Boulder Creek", "Painted Sky", "Bridges of Langdon", "Old Langdon / Centre Street", "Acreages along Glenmore Trail and Highway 797"],
+      "copy": {
+        "intro": "Langdon sits 12 km east of Calgary where Glenmore Trail meets Highway 797. It grew from about 1,650 people in 2000 to nearly 5,500 by 2021, so most roofs here went on in the last 25 years. Calgary Roofers connects Langdon homeowners with independent local roofers who work east of the city.",
+        "local_section_heading": "What Langdon roofs deal with",
+        "local_section": [
+          "Open prairie on every side means wind. There is little to slow a storm before it reaches Boulder Creek or Painted Sky, and wind-lifted shingles are a common repair here.",
+          "Hail is the other one. Langdon is inside Hail Alley, the corridor that runs from High River north through central Alberta. In summer 2022 a storm tracked between Langdon and Chestermere with hail the size of large ping-pong balls, tearing the roof off one building and damaging siding on homes nearby.",
+          "Age is starting to matter too. Homes built in the early 2000s building boom now have roofs around 20 years old, which is when asphalt shingles often need replacing. If your home went up when Boulder Creek opened in 2007, your roof is approaching that point."
+        ],
+        "areas_line": "Roofers in our network cover Boulder Creek, Painted Sky, Bridges of Langdon, the older streets off Centre Street, and acreages along Glenmore Trail and Highway 797."
+      },
+      "faqs": [
+        {"q": "Do I need a permit to replace my roof in Langdon?", "a": "Langdon is in Rocky View County. The County lists re-roofing as work that does not need a building permit, unless structural work is involved. If decking or trusses are being changed, check with the County first at 403-230-1401."},
+        {"q": "My Langdon home was built in the 2000s. Is the roof due?", "a": "It may be. Asphalt shingles from that period are now around 20 years old. Hail and prairie wind shorten that. An inspection will tell you whether you have years left or should plan a replacement."},
+        {"q": "Will a roofer drive out to Langdon for a small repair?", "a": "Yes. Langdon is about 12 km from Calgary's east edge, and roofers in our network work the east side regularly, including Chestermere and Strathmore."},
+        {"q": "Is hail damage covered on a Langdon home?", "a": "Hail is covered on most home policies, but older roofs are sometimes paid at depreciated value. Check your policy or ask your broker before you file."}
+      ],
+      "verify_before_publishing": [
+        "Exact date of the summer 2022 storm. Global News ran a matching story (globalnews.ca/news/8957158), likely late June or early July 2022.",
+        "Rocky View County re-roofing rule: confirm the wording on rockyview.ca/get-a-building-permit.",
+        "Neighbourhood list: confirm with a local or the County's Langdon map."
+      ]
+    },
+
+    "high-river": {
+      "name": "High River",
+      "type": "Town",
+      "competition_note": "Search results were directories, one metal roofing brand and a few small local roofers. Good shot.",
+      "facts": [
+        {"fact": "2021 census population 14,324.", "source": "https://en.wikipedia.org/wiki/High_River"},
+        {"fact": "About 55 km south of Calgary on Highway 2, at the junction with Highway 23.", "source": "https://www.albertahealthservices.ca/info/Page5923.aspx"},
+        {"fact": "Hail Alley is described as starting at High River and running north.", "source": "https://ibc.ca/news-insights/in-focus/alberta-continues-to-see-large-scale-impacts-from-hailstorms"},
+        {"fact": "A hail storm hit High River on July 23, 2013, weeks after the Alberta floods. A local insurer extended its claims centre hours for vehicle and property damage.", "source": "https://westernfinancialgroup.ca/Western-Financial-Group-s-Claims-Centre-in-High-River-Extends-Hours-Following-Hail-Storm"},
+        {"fact": "Hampton Hills homes were built from about 2001 on. Sunrise Meadows from about 2007 to 2015. Monteith from about 2014 on.", "source": "https://seacristrealestateteam.c21.ca/?p=1116"},
+        {"fact": "Montrose covers over 200 acres on the south side of town, built around a 16-acre pond.", "source": "https://nexthome.ca/news/living-it-up-in-high-river/62341"},
+        {"fact": "The Town of High River lists replacing shingles as not requiring a building permit. Rebuilding after flood, fire or other damage does require one.", "source": "https://highriver.ca/business/starting-your-business/building-permits"},
+        {"fact": "Town permits office: 309B Macleod Trail S.W., 403-652-2110, permits@highriver.ca.", "source": "https://highriver.ca/business/starting-your-business/building-permits"}
+      ],
+      "neighbourhoods": ["Hampton Hills", "Montrose", "Monteith", "Sunrise Meadows", "Sunshine Meadows", "Emerson Lake Estates", "Downtown and the older treed streets"],
+      "copy": {
+        "intro": "High River is about 55 km south of Calgary on Highway 2, and it is where Hail Alley begins. Calgary Roofers connects High River homeowners with independent roofers who work the Foothills, from Okotoks south.",
+        "local_section_heading": "What High River roofs deal with",
+        "local_section": [
+          "Hail first. The corridor insurers call Hail Alley is usually described as starting at High River and running north through Calgary. In July 2013, weeks after the flood, a hail storm hit town hard enough that a local insurer extended its claims centre hours all week.",
+          "The town's roofs come in three ages. The treed streets near downtown have the oldest homes, some with several layers of roofing. Hampton Hills started around 2001 and Sunrise Meadows around 2007, so many of those roofs are now 15 to 25 years old. Montrose and Monteith are newer and mostly need repairs, not replacement.",
+          "Wind matters here too. High River is open to the west, and chinook winds lift shingle tabs and break seals, which is often where a later leak starts."
+        ],
+        "areas_line": "Roofers in our network cover Hampton Hills, Montrose, Monteith, Sunrise Meadows, Sunshine Meadows, Emerson Lake Estates, downtown, and acreages toward Aldersyde and Cayley."
+      },
+      "faqs": [
+        {"q": "Do I need a permit to replace shingles in High River?", "a": "No. The Town of High River lists replacing shingles as work that does not need a building permit. Rebuilding after flood, fire or other damage does need one. The permits office is at 309B Macleod Trail S.W., 403-652-2110."},
+        {"q": "My Hampton Hills or Sunrise Meadows roof is original. Should I replace it?", "a": "It depends on its condition, but it is worth an inspection. Roofs from 2001 to 2010 are now 15 to 25 years old and have been through several hail seasons."},
+        {"q": "Are impact-resistant shingles worth it in High River?", "a": "High River sits at the start of Hail Alley, so they are worth pricing. Insurers have begun offering lower deductibles and better roof coverage for hail-resistant materials. Ask your broker what your insurer offers."},
+        {"q": "How far do roofers travel to reach High River?", "a": "Roofers in our network work the Highway 2 corridor south of Calgary, including Okotoks and High River."}
+      ],
+      "verify_before_publishing": [
+        "Distance: Alberta Health Services says 55 km south of Calgary; some realtor pages say 30 to 45 minutes. Pick one and keep it consistent.",
+        "The chinook wind paragraph is general knowledge about the area, not from a cited source.",
+        "Aldersyde and Cayley as nearby areas: confirm the roofer covers them."
+      ]
+    },
+
+    "bragg-creek": {
+      "name": "Bragg Creek",
+      "type": "Hamlet in Rocky View County",
+      "competition_note": "Search results were directories and metal roofing brands. Easy to rank but a very small market. Angle the page at wildfire-rated roofing and cedar shake replacement.",
+      "facts": [
+        {"fact": "2021 census population 432 in the hamlet. The wider Bragg Creek area includes West Bragg Creek, Wintergreen, South Bragg Creek and Redwood Meadows.", "source": "https://en.wikipedia.org/wiki/Bragg_Creek"},
+        {"fact": "About 30 km west of Calgary's edge via Highway 8 and Highway 22, or about 44 km from central Calgary.", "source": "https://braggcreek.ca/braggcreek/bragg-creek-location/"},
+        {"fact": "South Bragg Creek is in Foothills County, not Rocky View County.", "source": "https://braggcreek.ca/braggcreek/bragg-creek-location/"},
+        {"fact": "Rocky View County identifies Bragg Creek as a community at high risk of wildfire and tells homeowners to use only Class A, B or C rated fire-resistant roofing.", "source": "https://www.rockyview.ca/firesmart"},
+        {"fact": "FireSmart Canada calls the roof the most vulnerable part of a home in a wildfire. Class A gives the best protection. Class A materials include metal, asphalt shingles, clay tile and concrete tile.", "source": "https://firesmartbc.ca/wp-content/uploads/2019/01/FireSmart-Canada-Home-Development-Guide.pdf"},
+        {"fact": "Untreated wood shakes and shingles are unrated and are flagged as a key roof vulnerability.", "source": "https://www.fvrd.ca/assets/Services/Documents/FireSmart/FSA_FireSmart-Fact-Sheet_Roof.pdf"},
+        {"fact": "Wintergreen is about 4.4 km from the hamlet.", "source": "https://braggcreek.ca/braggcreek/bragg-creek-location/"},
+        {"fact": "Rocky View County lists re-roofing as not needing a building permit, except where structural work is involved.", "source": "https://www.rockyview.ca/get-a-building-permit"}
+      ],
+      "neighbourhoods": ["Hamlet of Bragg Creek", "West Bragg Creek", "Wintergreen", "Redwood Meadows", "South Bragg Creek"],
+      "copy": {
+        "intro": "Bragg Creek sits in the forest at the edge of Kananaskis, about 30 km west of Calgary on Highway 22. Roofing here is different from the city: more cedar, more metal, steeper pitches and trees over everything. Calgary Roofers connects Bragg Creek homeowners with independent roofers who work west of the city.",
+        "local_section_heading": "What Bragg Creek roofs deal with",
+        "local_section": [
+          "Wildfire is the big one. Rocky View County names Bragg Creek as a community at high risk and advises fire-rated roofing only. FireSmart Canada calls the roof the most vulnerable part of a home, because wind-blown embers land there first. Untreated cedar shakes carry no fire rating. Metal and asphalt shingles are both Class A, the highest rating.",
+          "That makes cedar shake replacement the most common big job here. Many cabins and older homes in the hamlet and West Bragg Creek still have wood roofs, and some insurers are cautious about them.",
+          "Trees are the everyday problem. Needles collect in valleys and eavestroughs, hold moisture against the roof and give embers something to light. Shaded slopes stay wet longer. A yearly clean and inspection matters more here than in town."
+        ],
+        "areas_line": "Roofers in our network cover the hamlet, West Bragg Creek, Wintergreen and Redwood Meadows."
+      },
+      "faqs": [
+        {"q": "Should I replace my cedar shake roof in Bragg Creek?", "a": "If it is untreated cedar, it has no fire rating, and Rocky View County advises fire-rated roofing in this area. Metal and asphalt shingles are both Class A. Many owners switch when the shakes reach the end of their life."},
+        {"q": "Is metal or asphalt better for a home in the trees?", "a": "Both are Class A fire-rated. Metal sheds needles and snow more easily and lasts longer, and it costs more up front. Asphalt costs less and is quicker to install. The right choice depends on pitch, budget and how long you plan to stay."},
+        {"q": "Do I need a permit to re-roof in Bragg Creek?", "a": "The hamlet, West Bragg Creek and Wintergreen are in Rocky View County, which lists re-roofing as not needing a building permit unless structural work is involved. South Bragg Creek is in Foothills County, so check with them."},
+        {"q": "Will a roofer come out to Bragg Creek or West Bragg Creek?", "a": "Yes. It is about 30 km from Calgary's west edge. Steep lots and long driveways can affect access, so mention those when you ask for a quote."}
+      ],
+      "verify_before_publishing": [
+        "Redwood Meadows is a separate townsite on Tsuut'ina Nation land with its own rules. Confirm permit requirements before promising anything there.",
+        "'Some insurers are cautious about wood roofs' comes from a roofing manufacturer's page, not an insurer. Soften or confirm.",
+        "Rocky View County re-roofing rule: confirm the wording on rockyview.ca/get-a-building-permit."
+      ]
+    }
+  }
+}

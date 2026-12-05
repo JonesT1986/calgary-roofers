@@ -1,0 +1,5 @@
+public/
+preview/
+_to_delete/
+.vercel/
+__pycache__/
