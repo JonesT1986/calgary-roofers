@@ -49,7 +49,9 @@ PRICES = [
     ("skylights", "$900 – $3,500", "per skylight installed"),
     ("flat-roofing", "$8 – $18", "per square foot for a new membrane"),
 ]
-NAV = [("/", "Home"), ("/services/", "Services"), ("/pricing/", "Pricing"),
+PRICES_HOME = [p for p in PRICES if p[0] in ("flat-roofing", "roof-repair", "roof-replacement", "hail-storm-damage", "roof-inspection", "emergency-roofing")]
+PRICES_HOME.sort(key=lambda p: p[0] != "flat-roofing")
+NAV = [("/", "Home"), ("/services/flat-roofing/", "Flat Roofing"), ("/services/", "All Services"), ("/pricing/", "Pricing"),
        ("/service-areas/", "Service Areas"), ("/faq/", "FAQ"), ("/contact/", "Free Quote")]
 
 
@@ -137,7 +139,7 @@ def cta_href():
 def header(path):
     cur = ' aria-current="page"'
     links = "".join(f'<a href="{h}"{cur if h == path else ""}>{l}</a>' for h, l in NAV)
-    return f"""<div class="util"><div class="wrap util-bar"><span>Free quotes · Hail and storm damage · Calgary &amp; surrounding areas</span></div></div>
+    return f"""<div class="util"><div class="wrap util-bar"><span>Flat roof repair and replacement · Free quotes · Calgary &amp; surrounding areas</span></div></div>
 <header class="top">
   <div class="wrap bar">
     <a class="logo" href="/"><span class="mark">C</span>{e(BRAND)}</a>
@@ -149,7 +151,8 @@ def header(path):
 
 
 def footer(cta_heading):
-    svc = "".join(f'<a href="/services/{s["slug"]}/">{s["name"]}</a>' for s in C.SERVICES)
+    svc = ('<span class="sub">Flat roofing</span>' + "".join(f'<a href="/services/{s["slug"]}/">{s["name"]}</a>' for s in C.SERVICES if s["group"] == "flat")
+           + '<span class="sub">Other roofing</span>' + "".join(f'<a href="/services/{s["slug"]}/">{s["name"]}</a>' for s in C.SERVICES if s["group"] != "flat"))
     areas = "".join(f'<a href="/service-areas/{s}/">{t["name"]}</a>' for s, t in TOWNS.items())
     return f"""<section class="cta-band">
   <div class="wrap">
@@ -160,7 +163,7 @@ def footer(cta_heading):
 </section>
 <footer class="foot">
   <div class="wrap cols">
-    <div><strong>{e(BRAND)}</strong><p>Roofing, siding and exteriors for Calgary-area homes, through independent local roofers.</p></div>
+    <div><strong>{e(BRAND)}</strong><p>Flat roof repair and replacement for Calgary-area homes and buildings, plus other roofing, through independent local roofers.</p></div>
     <div><strong>Services</strong>{svc}</div>
     <div><strong>Areas</strong>{areas}</div>
   </div>
@@ -222,7 +225,7 @@ def card(s):
         top = f'<img src="{U % (IMG[slug], 1200)}" alt="{e(s["name"])} in {CITY}" loading="lazy" width="400" height="300">'
         cls = "card has-img"
     else:
-        top = f'<div class="thumb" aria-hidden="true"><span>{e(s["name"].split()[0])}</span></div>'
+        top = f'<div class="thumb" aria-hidden="true"><span>{e(s.get("thumb") or s["name"].split()[0])}</span></div>'
         cls = "card"
     return (f'<a class="{cls}" href="/services/{slug}/">{top}<div class="card-body"><h3>{e(s["name"])}</h3>'
             f'<p>{e(first_sentence(s["lead"]))}</p><span>Learn more →</span></div></a>')
@@ -246,7 +249,8 @@ def two_col(article):
 # ---------- pages ----------
 
 def build_home():
-    cards = "".join(card(s) for s in C.SERVICES)
+    flat_cards = "".join(card(s) for s in C.SERVICES if s["group"] == "flat")
+    other_cards = "".join(card(s) for s in C.SERVICES if s["group"] != "flat")
     home_faqs = C.SITE_FAQS[:6]
     hero_bg = ("linear-gradient(90deg,rgba(10,20,35,.88) 0%,rgba(10,20,35,.65) 55%,rgba(10,20,35,.35) 100%),"
                f"url('{HERO_IMG}')")
@@ -255,10 +259,10 @@ def build_home():
   <div class="wrap hero-grid">
     <div>
       <p class="kicker">Calgary, Alberta</p>
-      <h1>Calgary roofers for repairs, hail damage and new roofs</h1>
-      <p class="lead">Calgary roofers are busiest right after a storm. Tell us what your roof needs and we pass your request to an independent local roofing contractor for a free quote.</p>
+      <h1>Flat roofing in Calgary: repair, replacement and leak help</h1>
+      <p class="lead">Flat roofs fail differently from shingle roofs, and Calgary's freeze-thaw winters find every weak seam. Tell us about your roof and we pass your request to an independent local roofer for a free quote.</p>
       <div class="btns"><a class="btn big" href="#quote">Get a Free Quote</a></div>
-      <ul class="ticks"><li>Roof replacement and repair</li><li>Hail and storm damage, with insurance paperwork</li><li>Siding, eavestroughs and skylights</li><li>Calgary plus eight surrounding communities</li></ul>
+      <ul class="ticks"><li>Flat roof repair, leaks and ponding water</li><li>Torch-on, TPO and EPDM replacement</li><li>Homes, garages and commercial buildings</li><li>Calgary plus eight surrounding communities</li></ul>
     </div>
     {quote_form()}
   </div>
@@ -266,15 +270,22 @@ def build_home():
 <section class="trustbar"><div class="wrap trust-grid"><div><strong>Free to request</strong><span>No obligation to hire</span></div><div><strong>Written quotes</strong><span>Ask for materials listed by name</span></div><div><strong>Hail claim help</strong><span>Damage documented for your insurer</span></div><div><strong>Local roofers</strong><span>Independent Calgary-area contractors</span></div></div></section>
 
 <section class="wrap section">
-  <p class="eyebrow">What we cover</p>
-  <h2>Roofing services in Calgary</h2>
-  <div class="cards">{cards}</div>
+  <p class="eyebrow">Our focus</p>
+  <h2>Flat roofing services in Calgary</h2>
+  <p>Pick the problem or the system. Each page explains what the job involves and what to ask a roofer.</p>
+  <div class="cards">{flat_cards}</div>
+</section>
+
+<section class="wrap section">
+  <p class="eyebrow">Also covered</p>
+  <h2>Other roofing in Calgary</h2>
+  <div class="cards">{other_cards}</div>
 </section>
 
 <section class="band"><div class="wrap split">
   <div class="prose">
     <p class="eyebrow">Local know-how</p>
-    <h2>Calgary is the hail capital of Canada</h2>
+    <h2>Hail Alley is hard on flat roofs too</h2>
     <p>The August 5, 2024 hailstorm was the second-costliest insured disaster in Canadian history. Hail damage often cannot be seen from the ground, and a bruised shingle can take months to leak.</p>
     {hail_facts()}
     <p><a href="/services/hail-storm-damage/">How to check your roof for hail damage →</a></p>
@@ -292,7 +303,7 @@ def build_home():
 <section class="wrap section">
   <p class="eyebrow">Typical costs</p>
   <h2>What roofing costs in Calgary</h2>
-  {price_table(PRICES[:6])}
+  {price_table(PRICES_HOME)}
   <p class="small">Planning ranges only. The roofer gives an exact written price before any work starts. <a href="/pricing/">See the full Calgary pricing guide →</a></p>
 </section>
 
@@ -313,10 +324,10 @@ def build_home():
 """
     org = schema({"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "url": BASE + "/",
                   "logo": BASE + "/logo.svg",
-                  "description": "Referral service connecting Calgary-area homeowners with independent local roofing contractors.",
+                  "description": "Referral service connecting Calgary-area owners of flat and low-slope roofs with independent local roofing contractors.",
                   "areaServed": [CITY] + [t["name"] for t in TOWNS.values()]})
-    write("/", "Calgary Roofers | Roof Repair, Hail Damage and Replacement",
-          "Calgary roofers for repairs, hail damage and new roofs. Tell us what you need and we pass your request to an independent local roofing contractor.",
+    write("/", "Flat Roofing Calgary | Repair, Replacement, TPO, EPDM, Torch-On",
+          "Flat roofing in Calgary: repair, leaks, ponding water and replacement with torch-on, TPO or EPDM. Tell us about your roof and an independent local roofer quotes it free.",
           body, org + faq_schema(home_faqs))
 
 
@@ -324,14 +335,17 @@ def build_services():
     trail = [("/", "Home"), ("/services/", "Services")]
     body = crumbs(trail) + f"""<main>
 <section class="wrap section">
-  <h1>Roofing services in Calgary</h1>
-  <p class="lead">Roofing services in Calgary, from a single leak to a full replacement. Pick what you need and we pass your request to an independent local contractor.</p>
-  <div class="cards">{"".join(card(s) for s in C.SERVICES)}</div>
+  <h1>Flat roofing and roofing services in Calgary</h1>
+  <p class="lead">Roofing services in Calgary, led by flat roofing: repair, leaks, ponding water and replacement. Pick what you need and we pass your request to an independent local contractor.</p>
+  <h2>Flat roofing</h2>
+  <div class="cards">{"".join(card(s) for s in C.SERVICES if s["group"] == "flat")}</div>
+  <h2>Other roofing</h2>
+  <div class="cards">{"".join(card(s) for s in C.SERVICES if s["group"] != "flat")}</div>
 </section>
 </main>
 """
-    write("/services/", f"Roofing Services in Calgary | {BRAND}",
-          "Roofing services in Calgary: replacement, repair, hail damage, metal, flat roofs, inspections, siding, eavestroughs and skylights.",
+    write("/services/", f"Flat Roofing and Roofing Services in Calgary | {BRAND}",
+          "Flat roofing in Calgary (repair, leaks, ponding, TPO, EPDM, torch-on, commercial) plus shingle replacement, hail damage, metal roofing, siding and more.",
           body, crumbs_schema(trail))
 
     price = {slug: (rng, note) for slug, rng, note in PRICES}
@@ -347,13 +361,23 @@ def build_services():
         asks = "".join(f"<li>{e(a)}</li>" for a in s["asks"])
         related = "".join(f'<li><a href="/services/{r}/">{e(SVC[r]["keyword"])}</a></li>' for r in s["related"])
         towns = ", ".join(f'<a href="/service-areas/{t}/">{TOWNS[t]["name"]}</a>' for t in TOWNS)
-        rng, note = price[slug]
+        if slug in price:
+            rng, note = price[slug]
+            cost = (f'<p>A common planning range in Calgary is <strong>{rng}</strong> {note}. The roofer gives an exact written price '
+                    f'after seeing the job. <a href="/pricing/">Calgary pricing guide →</a></p>')
+        else:
+            cost = ('<p>The roofer gives an exact written price after seeing the roof. System, roof size, insulation, drains and access '
+                    'drive the number. <a href="/pricing/">Calgary pricing guide →</a></p>')
+        rel = list(s["related"])
+        if s["group"] != "flat" and "flat-roofing" not in rel:
+            rel.append("flat-roofing")
+        related = "".join(f'<li><a href="/services/{r}/">{e(SVC[r]["keyword"])}</a></li>' for r in rel)
         art = f"""<h1>{e(s["keyword"])}</h1>
 {banner}
 <p class="lead">{s["lead"]}</p>
 {secs}
 <h2>Typical cost</h2>
-<p>A common planning range in Calgary is <strong>{rng}</strong> {note}. The roofer gives an exact written price after seeing the job. <a href="/pricing/">Calgary pricing guide →</a></p>
+{cost}
 <h2>What a roofer will ask you</h2>
 <p>Having these answers ready gets you an accurate quote faster.</p>
 <ul class="ticks">{asks}</ul>
@@ -366,7 +390,7 @@ def build_services():
         svc = schema({"@context": "https://schema.org", "@type": "Service", "name": s["keyword"],
                       "serviceType": s["name"], "areaServed": CITY + ", AB",
                       "provider": {"@type": "Organization", "name": BRAND, "url": BASE + "/"}})
-        write(path, f"{s['keyword']} | {BRAND}", s["meta"], crumbs(trail) + two_col(art),
+        write(path, s.get("title") or f"{s['keyword']} | {BRAND}", s["meta"], crumbs(trail) + two_col(art),
               svc + faq_schema(s["faqs"]) + crumbs_schema(trail))
 
 
@@ -394,15 +418,17 @@ def build_towns():
         path = f"/service-areas/{slug}/"
         trail = [("/", "Home"), ("/service-areas/", "Service Areas"), (path, name)]
         local = "\n".join(f"<p>{e(p)}</p>" for p in t["local"])
-        services = "".join(
-            f'<li><a href="/services/{s["slug"]}/">{e(s["name"])}</a></li>' for s in C.SERVICES)
+        services = ("".join(f'<li><a href="/services/{s["slug"]}/">{e(s["name"])}</a></li>' for s in C.SERVICES if s["group"] == "flat")
+                    + "</ul>\n<p><b>Other roofing</b></p>\n<ul>"
+                    + "".join(f'<li><a href="/services/{s["slug"]}/">{e(s["name"])}</a></li>' for s in C.SERVICES if s["group"] != "flat"))
         others = ", ".join(f'<a href="/service-areas/{o}/">{TOWNS[o]["name"]}</a>' for o in TOWNS if o != slug)
         art = f"""<h1>Roofers in {e(name)}, AB</h1>
 <p class="lead">Roofers in {e(name)} are a form away. Tell us what your roof needs and we pass your request to an independent local roofer for a free quote.</p>
 <p>{e(t["intro"])}</p>
 <h2>{e(t["heading"])}</h2>
 {local}
-<h2>Roofing services in {e(name)}</h2>
+<h2>Flat roofing and other roofing in {e(name)}</h2>
+<p>Garages, additions, townhouses and small commercial buildings in {e(name)} often have flat or low-slope roofs. See <a href="/services/flat-roofing/">flat roofing</a> for repair, leaks and replacement.</p>
 <ul>{services}</ul>
 <p>{e(t["areas_line"])}</p>
 <h2>What {e(name)} homeowners ask</h2>
