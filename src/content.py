@@ -137,7 +137,8 @@ SERVICES = [
  "related": ["roof-replacement", "hail-storm-damage", "flat-roofing"],
 },
 {
- "slug": "emergency-roofing", "name": "Emergency roofing", "keyword": "Emergency roof repair in Calgary",
+ "slug": "emergency-roofing", "name": "Emergency roof repair", "keyword": "Emergency roof repair in Calgary", "urgent": True,
+ "title": "Emergency Roof Repair in Calgary | Leaks & Storm Damage",
  "meta": "Emergency roof repair in Calgary. What to do in the first hour of a leak or storm damage, what a temporary repair covers and how insurance treats it.",
  "lead": "Emergency roof repair in Calgary is about stopping the water first and fixing the roof properly after. Here is what to do right now, and how to get your request to a local roofer.",
  "sections": [
@@ -151,23 +152,26 @@ SERVICES = [
   ("What to do in the first hour", """<ol>
 <li><b>Stay off the roof.</b></li>
 <li><b>Catch the water.</b> Buckets under drips, valuables moved out of the way.</li>
-<li><b>Relieve a bulging ceiling.</b> Poke a small hole at the lowest point and drain it into a bucket.</li>
+<li><b>Keep clear of a bulging ceiling.</b> It is holding water and can come down. Move people and pets out of the room.</li>
 <li><b>Mind the electricity.</b> If water is near a fixture or outlet, switch off that breaker.</li>
 <li><b>Take photos</b> inside and out before cleaning up.</li>
-<li><b>Send your request</b> with "urgent" in the details.</li>
+<li><b>Call</b>, or send your request with "urgent" in the details.</li>
 </ol>"""),
   ("What a temporary repair covers", """<ul>
 <li>A tarp fastened over the damaged area, or a patch</li>
 <li>Sealing around a failed vent, flashing or skylight</li>
 <li>Removing loose material that could blow off</li>
-<li>Photos and a short written note for your insurer</li>
+<li>Ask for photos and a short written note for your insurer</li>
 </ul>"""),
+  ("Emergency leaks on a flat roof", """<p>On a flat roof the wet spot on the ceiling is often not below the hole, because water travels along the deck first. Tell the roofer where the drains are and whether water is standing on the roof, and do not shovel or chip ice off the membrane. More on <a href="/services/flat-roof-leak-repair/">flat roof leak repair in Calgary</a>.</p>"""),
+  ("What it costs", """<p>Price depends on the hour, the size of the opening, the height, and whether the crew is tarping or repairing. Ask for the call-out charge and what it includes before anyone comes out. See the <a href="/pricing/">Calgary pricing guide</a>.</p>"""),
   ("Insurance", """<p>You do not need to wait for an adjuster before stopping a leak. Reasonable temporary repairs are expected and the cost can be part of your claim. Keep the receipt.</p>"""),
  ],
  "asks": ["Is water coming in right now?", "What caused it: wind, hail, a tree, ice?", "How large is the damaged area?", "Is anyone's safety at risk?", "Can you send photos?"],
  "faqs": [
+  ("Is a leaking roof an emergency?", "Treat it as one if water is running, near electrical fixtures, or making a ceiling sag. A slow drip you can contain can usually wait for a normal repair visit."),
   ("How fast can someone come?", "It depends on the roofer and how widespread the storm was. After a major hailstorm, every roofer in the city is busy, so send your request early."),
-  ("Should I tarp it myself?", "No. Most injuries happen on wet or damaged roofs. Contain the water inside and leave the roof to a crew with fall protection."),
+  ("Should I tarp it myself?", "No. Wet and damaged roofs are a serious fall hazard. Contain the water inside and leave the roof to a crew with fall protection."),
   ("How long does a tarp last?", "It is a short-term fix meant to cover days or weeks until the permanent repair."),
  ],
  "related": ["roof-repair", "hail-storm-damage", "roof-inspection"],
@@ -224,7 +228,7 @@ SERVICES = [
  "related": ["hail-storm-damage", "eavestroughs-soffit-fascia", "roof-replacement"],
 },
 {
- "slug": "eavestroughs-soffit-fascia", "name": "Eavestroughs, soffit and fascia", "keyword": "Eavestrough, soffit and fascia repair in Calgary",
+ "slug": "eavestroughs-soffit-fascia", "title": "Eavestrough, Soffit & Fascia Repair in Calgary", "name": "Eavestroughs, soffit and fascia", "keyword": "Eavestrough, soffit and fascia repair in Calgary",
  "meta": "Eavestrough, soffit and fascia repair in Calgary. What each part does, signs of trouble, hail damage and why they are often replaced with the roof.",
  "lead": "Eavestrough, soffit and fascia repair in Calgary often comes up with a roof job, because hail dents the troughs and a new roof is the easy time to fix what sits under its edge. Tell us what you are seeing and we pass your request to an independent local contractor.",
  "sections": [

@@ -28,7 +28,6 @@ PUB = ROOT / "public"
 PAGES = []
 
 U = "https://images.unsplash.com/photo-%s?auto=format&fit=crop&w=%d&q=75"
-HERO_IMG = U % ("1755114203680-d39d95efa82c", 1920)
 IMG = {  # same photos the site already uses
     "roof-replacement": "1633759593085-1eaeb724fc88", "roof-repair": "1643225523483-e2c434191bba",
     "hail-storm-damage": "1595810033299-5a6fcda2aa71", "metal-roofing": "1780445392484-5fb7d5610708",
@@ -190,7 +189,7 @@ def quote_form():
     towns = "".join(f"<option>{t['name']}</option>" for t in TOWNS.values())
     needs = "".join(f"<option>{e(s['name'])}</option>" for s in C.SERVICES)
     return f"""<div id="quote"><form class="quote" method="POST" action="{e(SITE['formAction'])}">
-  <h3>Free quote — no obligation</h3>
+  <h2 class="form-h">Free quote, no obligation</h2>
   <input type="hidden" name="site" value="{e(DOMAIN)}">
   <label>Name<input name="name" required autocomplete="name"></label>
   <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
@@ -198,7 +197,7 @@ def quote_form():
   <label>Service<select name="service">{needs}<option>Other</option></select></label>
   <label>Town<select name="town"><option>{CITY}</option>{towns}<option>Somewhere else nearby</option></select></label>
   <label>Details<textarea name="message" rows="3" placeholder="What's going on?"></textarea></label>
-  <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off">
+  <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
   <button class="btn" type="submit">Request My Quote</button>
   <p class="small">Your request goes to an independent local roofing contractor.</p>
 </form></div>"""
@@ -260,22 +259,21 @@ def build_home():
     flat_cards = "".join(card(s) for s in C.SERVICES if s["group"] == "flat")
     other_cards = "".join(card(s) for s in C.SERVICES if s["group"] != "flat")
     home_faqs = C.SITE_FAQS[:6]
-    hero_bg = ("linear-gradient(90deg,rgba(10,20,35,.88) 0%,rgba(10,20,35,.65) 55%,rgba(10,20,35,.35) 100%),"
-               f"url('{HERO_IMG}')")
     body = f"""<main>
-<section class="hero hero-photo" style="background-image:{e(hero_bg)}">
+<section class="hero hero-photo hero-flat">
   <div class="wrap hero-grid">
     <div>
       <p class="kicker">Calgary, Alberta</p>
       <h1>Flat roofing in Calgary: repair, replacement and leak help</h1>
       <p class="lead">Flat roofs fail differently from shingle roofs, and Calgary's freeze-thaw winters find every weak seam. Tell us about your roof and we pass your request to an independent local roofer for a free quote.</p>
       <div class="btns"><a class="btn big" href="#quote">Get a Free Quote</a></div>
+      <p class="urgent">Water coming in now? See <a href="/services/emergency-roofing/">emergency roof repair in Calgary</a>.</p>
       <ul class="ticks"><li>Flat roof repair, leaks and ponding water</li><li>Torch-on, TPO and EPDM replacement</li><li>Homes, garages and commercial buildings</li><li>Calgary plus eight surrounding communities</li></ul>
     </div>
     {quote_form()}
   </div>
 </section>
-<section class="trustbar"><div class="wrap trust-grid"><div><strong>Free to request</strong><span>No obligation to hire</span></div><div><strong>Written quotes</strong><span>Ask for materials listed by name</span></div><div><strong>Hail claim help</strong><span>Damage documented for your insurer</span></div><div><strong>Local roofers</strong><span>Independent Calgary-area contractors</span></div></div></section>
+<section class="trustbar"><div class="wrap trust-grid"><div><strong>Free to request</strong><span>No obligation to hire</span></div><div><strong>Get it in writing</strong><span>Ask for materials listed by name</span></div><div><strong>Flat roof focus</strong><span>Leaks, ponding water, replacement</span></div><div><strong>Local roofers</strong><span>Independent Calgary-area contractors</span></div></div></section>
 
 <section class="wrap section">
   <p class="eyebrow">Our focus</p>
@@ -294,11 +292,15 @@ def build_home():
   <div class="prose">
     <p class="eyebrow">Local know-how</p>
     <h2>Hail Alley is hard on flat roofs too</h2>
-    <p>The August 5, 2024 hailstorm was the second-costliest insured disaster in Canadian history. Hail damage often cannot be seen from the ground, and a bruised shingle can take months to leak.</p>
+    <p>The August 5, 2024 hailstorm was the second-costliest insured disaster in Canadian history. On a flat roof, look for punctures, split seams and dented flashing or vents. On shingles, a bruise can take months to leak. Either way it often cannot be seen from the ground.</p>
     {hail_facts()}
     <p><a href="/services/hail-storm-damage/">How to check your roof for hail damage →</a></p>
   </div>
-  <img class="feature" src="{U % (IMG['roof-replacement'], 1200)}" alt="Roofing work in Calgary" loading="lazy" width="600" height="450">
+  <div class="prose">
+    <h3>After a hailstorm, on a flat roof</h3>
+    <ul class="ticks"><li>Stay off the roof if it is wet or you have no safe access</li><li>Photograph dents on vents, flashing and rooftop units from a safe spot</li><li>Watch ceilings under seams and drains over the next few rains</li><li>Call your insurer before permanent repairs start</li></ul>
+    <p><a href="/services/flat-roof-leak-repair/">Flat roof leak repair in Calgary →</a></p>
+  </div>
 </div></section>
 
 <section class="wrap section">
@@ -312,7 +314,7 @@ def build_home():
   <p class="eyebrow">Typical costs</p>
   <h2>What roofing costs in Calgary</h2>
   {price_table(PRICES_HOME)}
-  <p class="small">Planning ranges only. The roofer gives an exact written price before any work starts. <a href="/pricing/">See the full Calgary pricing guide →</a></p>
+  <p class="small">Planning ranges only. Get the price in writing before any work starts. <a href="/pricing/">See the full Calgary pricing guide →</a></p>
 </section>
 
 <section class="wrap section">
@@ -334,8 +336,8 @@ def build_home():
                   "logo": BASE + "/brand/icon-512.png",
                   "description": "Referral service connecting Calgary-area owners of flat and low-slope roofs with independent local roofing contractors.",
                   "areaServed": [CITY] + [t["name"] for t in TOWNS.values()]})
-    write("/", "Flat Roofing Calgary | Repair, Replacement, TPO, EPDM, Torch-On",
-          "Flat roofing in Calgary: repair, leaks, ponding water and replacement with torch-on, TPO or EPDM. Tell us about your roof and an independent local roofer quotes it free.",
+    write("/", "Flat Roofing Calgary | Repair, Leaks & Replacement",
+          "Flat roofing in Calgary: repair, leaks, ponding water and replacement in torch-on, TPO or EPDM. Free quotes from an independent local roofer.",
           body, org + faq_schema(home_faqs))
 
 
@@ -352,7 +354,7 @@ def build_services():
 </section>
 </main>
 """
-    write("/services/", f"Flat Roofing and Roofing Services in Calgary | {BRAND}",
+    write("/services/", f"Roofing Services in Calgary | {BRAND}",
           "Flat roofing in Calgary (repair, leaks, ponding, TPO, EPDM, torch-on, commercial) plus shingle replacement, hail damage, metal roofing, siding and more.",
           body, crumbs_schema(trail))
 
@@ -364,6 +366,9 @@ def build_services():
         banner = (f'<img class="banner" src="{U % (IMG[slug], 1200)}" alt="{e(s["name"])} in {CITY}" width="800" height="450">'
                   if slug in IMG else "")
         secs = "\n".join(f"<h2>{e(h)}</h2>\n{b}" for h, b in s["sections"])
+        if s.get("urgent") and PHONE:
+            secs = (f'<p class="callbox"><strong>Water coming in now?</strong> Call <a href="{cta_href()}">{e(PHONE)}</a>. '
+                    'If nobody picks up, send the form and write &quot;urgent&quot; in the details.</p>\n') + secs
         if s.get("hail_block"):
             secs = "<h2>The numbers</h2>\n" + hail_facts() + "\n" + secs
         asks = "".join(f"<li>{e(a)}</li>" for a in s["asks"])
@@ -371,10 +376,10 @@ def build_services():
         towns = ", ".join(f'<a href="/service-areas/{t}/">{TOWNS[t]["name"]}</a>' for t in TOWNS)
         if slug in price:
             rng, note = price[slug]
-            cost = (f'<p>A common planning range in Calgary is <strong>{rng}</strong> {note}. The roofer gives an exact written price '
-                    f'after seeing the job. <a href="/pricing/">Calgary pricing guide →</a></p>')
+            cost = (f'<p>A common planning range in Calgary is <strong>{rng}</strong> {note}. Ask for a written price '
+                    f'once the roofer has seen the job. <a href="/pricing/">Calgary pricing guide →</a></p>')
         else:
-            cost = ('<p>The roofer gives an exact written price after seeing the roof. System, roof size, insulation, drains and access '
+            cost = ('<p>Ask for a written price once the roofer has seen the roof. System, roof size, insulation, drains and access '
                     'drive the number. <a href="/pricing/">Calgary pricing guide →</a></p>')
         rel = list(s["related"])
         if s["group"] != "flat" and "flat-roofing" not in rel:
@@ -436,7 +441,7 @@ def build_towns():
 <h2>{e(t["heading"])}</h2>
 {local}
 <h2>Flat roofing and other roofing in {e(name)}</h2>
-<p>Garages, additions, townhouses and small commercial buildings in {e(name)} often have flat or low-slope roofs. See <a href="/services/flat-roofing/">flat roofing</a> for repair, leaks and replacement.</p>
+<p>Garages, additions, townhouses and small commercial buildings in {e(name)} often have flat or low-slope roofs. See <a href="/services/flat-roofing/">flat roofing</a> for repair, leaks and replacement. If water is coming in now, start with <a href="/services/emergency-roofing/">emergency roof repair</a>.</p>
 <ul>{services}</ul>
 <p>{e(t["areas_line"])}</p>
 <h2>What {e(name)} homeowners ask</h2>
@@ -458,7 +463,7 @@ def build_simple():
     secs = "\n".join(f"<h2>{e(h)}</h2>\n{b}" for h, b in C.PRICING_SECTIONS)
     simple("/pricing/", "Pricing Guide", "Roof replacement cost in Calgary",
            "Roof replacement cost in Calgary depends mostly on the size and pitch of the roof. Here are rough ranges, what moves them, and how to compare quotes.",
-           f'{price_table(PRICES)}\n<p class="small">Planning ranges only, not quotes. The roofer gives an exact written price before any work starts.</p>\n'
+           f'{price_table(PRICES)}\n<p class="small">Planning ranges only, not quotes. Get the price in writing before any work starts.</p>\n'
            f'{secs}\n<h2>Pricing questions</h2>\n{faq_block(C.PRICING_FAQS)}',
            f"Roof Replacement Cost in Calgary | {BRAND}",
            "Roof replacement cost in Calgary: rough price ranges, what drives them, how roofers measure and what a complete quote should list.",
@@ -475,7 +480,7 @@ def build_simple():
            f"""<h2>What we are</h2>
 <p>{e(BRAND)} is not a roofing contractor. We run this website, collect your request, and pass it to an independent local roofing contractor who works your area.</p>
 <h2>What the roofer does</h2>
-<p>The roofer contacts you, inspects the roof, gives you a written quote and does the work. Your agreement is with them.</p>
+<p>The roofer contacts you, inspects the roof, quotes the job and does the work. Your agreement is with them.</p>
 <h2>What to check before you hire</h2>
 <ul class="ticks"><li>Proof of liability insurance</li><li>WCB Alberta coverage</li><li>A business licence for your municipality, where one is required</li><li>A written quote listing materials by name</li><li>A workmanship warranty in writing</li></ul>
 <h2>What it costs you</h2>
@@ -486,9 +491,11 @@ def build_simple():
     simple("/privacy/", "Privacy", "Privacy",
            f"What {e(BRAND)} does with the information you send through this website.",
            f"""<h2>What we collect</h2>
-<p>Only what you type into the quote form: your name, phone number, email, town, the service you need and any details you add.</p>
+<p>What you type into the quote form: your name, phone number, email, town, the service you need and any details you add.</p>
 <h2>What we do with it</h2>
 <p>We pass your request to an independent local roofing contractor so they can contact you with a quote. We do not sell your information to anyone else.</p>
+<h2>When you call</h2>
+<p>The number on this site is a forwarding number run through Twilio, a phone service. Your call may be forwarded to an independent local roofing contractor. The service logs the number you call from, the date and time, and how long the call lasted. We use that log to see how many calls the site brings in.</p>
 <h2>How the form works</h2>
 <p>The form is processed by Formspree, a form-handling service, which delivers your request to us by email.</p>
 <h2>Removing your information</h2>
@@ -510,7 +517,7 @@ def build_simple():
 def main():
     shutil.rmtree(PUB, ignore_errors=True)
     PUB.mkdir(parents=True)
-    for f in ("style.css", "logo.svg", "logo-white.svg", "icon.svg"):
+    for f in ("hero-flat-roof.svg", "style.css", "logo.svg", "logo-white.svg", "icon.svg"):
         shutil.copy(ROOT / "src" / f, PUB / f)
     shutil.copytree(ROOT / "src" / "brand", PUB / "brand")
     shutil.copy(ROOT / "src" / "brand" / "favicon.ico", PUB / "favicon.ico")

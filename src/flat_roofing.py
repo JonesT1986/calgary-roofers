@@ -11,7 +11,7 @@ FLAT_SERVICES = [
 {
  "slug": "flat-roofing", "group": "flat", "thumb": "Flat roofs",
  "name": "Flat roofing", "keyword": "Flat roofing in Calgary",
- "title": "Flat Roofing in Calgary | TPO, EPDM, Torch-On | Calgary Roofers",
+ "title": "Flat Roofing in Calgary | TPO, EPDM and Torch-On Roofs",
  "meta": "Flat roofing in Calgary: repair, replacement, leaks and ponding water on TPO, EPDM and torch-on roofs for homes, garages and small commercial buildings.",
  "lead": "Flat roofing in Calgary covers garages, infill homes, additions, townhouses and small commercial buildings, where the roof is a waterproof membrane instead of shingles. Tell us about the roof and we pass your request to an independent local roofer for a free quote.",
  "sections": [
